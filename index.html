@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffe6eb, #fff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        max-width: 350px;
+    }
+
+    .hint {
+        font-size: 16px;
+        color: #888;
+        margin-bottom: 10px;
+    }
+
+    .rose {
+        font-size: 120px;
+        cursor: pointer;
+        filter: grayscale(100%);
+        transition: all 0.6s ease;
+    }
+
+    .rose.active {
+        filter: grayscale(0%);
+        transform: scale(1.1);
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 28px;
+        color: #c4002f;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .message.show {
+        opacity: 1;
+    }
+
+    .feelings {
+        margin-top: 15px;
+        font-size: 18px;
+        color: #444;
+        line-height: 1.6;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+    }
+
+    .feelings.show {
+        opacity: 1;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="hint">Tap the rose 🌹</div>
+
+    <div class="rose" id="rose">🌹</div>
+
+    <div class="message" id="msg">Happy Rose Day ❤️</div>
+
+    <div class="feelings" id="feel">
+        Ye rose sirf ek flower nahi hai…<br>
+        ye wo feeling hai jo mai words mein kabhi theek se bol nahi paata hu.<br>
+        Main zyada show-off type ka insaan nahi hoon,<br>
+        par iska matlab ye nahi ki mujhe mehsoos nahi hota.<br><br>
+        aapki smile, aapki baatein,aapka mere pass hona—<br>
+        kahin na kahin mere din ka sabse achha hissa ban jaati hain.<br><br>
+        Aaj Rose Day hai, isliye keh diya…<br>
+        warna aap to waise bhi roz hi yaad aati ho❤️🌹🙂<br>
+        HAPPY ROSE DAY...once again,<br>
+        aap hmesha khush rahe aur meri rahe..<br><br>
+
+        from___aapka dumb😅<br> 
+
+
+    </div>
+</div>
+
+<!-- Hindi Romantic Song -->
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+    const rose = document.getElementById("rose");
+    const msg = document.getElementById("msg");
+    const feel = document.getElementById("feel");
+    const song = document.getElementById("song");
+
+    function showLove() {
+        rose.classList.add("active");
+        msg.classList.add("show");
+        feel.classList.add("show");
+
+        song.volume = 0.4;   // soft romantic volume
+        song.play();
+    }
+
+    rose.addEventListener("click", showLove);
+    rose.addEventListener("touchstart", showLove);
+</script>
+<audio id="mySong" preload="auto"> src="song.mp3"preload="auto"></audio>
+</body>
+</html>
